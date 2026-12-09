@@ -972,7 +972,8 @@ body.has-atmosphere-bg .site-footer {
    ========================================================================== */
 .epk-downloads {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: minmax(0, 420px);
+  justify-content: center;
   gap: 20px;
   margin-bottom: 48px;
 }

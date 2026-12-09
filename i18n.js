@@ -6,7 +6,7 @@
 window.TTU = window.TTU || {};
 
 TTU.SITE_DOMAIN = 'throughtheunknown.de';
-TTU.BOOKING_EMAIL = 'booking@throughtheunknown.de';
+TTU.BOOKING_EMAIL = 'throughtheunknownband@gmail.com';
 TTU.DEFAULT_LANG = 'en';
 TTU.STORAGE_KEY = 'ttu-lang';
 
@@ -63,12 +63,8 @@ TTU.translations = {
     'merch.custom.cta': 'CUSTOM INQUIRY',
     'booking.kicker': 'PROMOTERS &amp; CONTACT',
     'booking.title': 'BOOKING &amp; PRESS',
-    'booking.epk.title': 'EPK / BAND INFO (PDF)',
-    'booking.epk.desc': 'Biography, references &amp; links',
-    'booking.rider.title': 'TECHNICAL RIDER (PDF)',
-    'booking.rider.desc': 'Input list, stage plot &amp; IEM setup',
-    'booking.press.title': 'PRESS PHOTOS &amp; LOGO (ZIP)',
-    'booking.press.desc': 'High-res band photos &amp; PNG logo',
+    'booking.epk.title': 'EPK DOWNLOAD (ZIP)',
+    'booking.epk.desc': 'Band info PDF, press photos &amp; logos',
     'booking.ready': 'READY FOR THE STAGE',
     'booking.copy': 'Looking for modern, high-impact metalcore from the Stuttgart area that grabs the crowd from the first second? Send your inquiry for club shows, festivals, or support slots.',
     'booking.location': 'Stuttgart / Baden-Württemberg, Germany',
@@ -110,7 +106,7 @@ TTU.translations = {
     'privacy.h1': '1. Privacy at a glance',
     'privacy.p1': 'The following notes give a simple overview of what happens to your personal data when you visit this website. Personal data is any data that can be used to identify you personally.',
     'privacy.h2': '2. Controller',
-    'privacy.p2': 'Through The Unknown<br />[Enter name, address, email: booking@throughtheunknown.de]',
+    'privacy.p2': 'Through The Unknown<br />[Enter name, address, email: throughtheunknownband@gmail.com]',
     'privacy.h3': '3. Third-party embeds (Spotify &amp; YouTube)',
     'privacy.p3': 'This website embeds players from Spotify (Spotify AB, Stockholm) and YouTube (Google Ireland Limited, Dublin). When these contents load, data such as your IP address is transferred to the respective providers.'
   },
@@ -166,12 +162,8 @@ TTU.translations = {
     'merch.custom.cta': 'INDIVIDUELL ANFRAGEN',
     'booking.kicker': 'VERANSTALTER &amp; KONTAKT',
     'booking.title': 'BOOKING &amp; PRESSE',
-    'booking.epk.title': 'EPK / BANDINFO (PDF)',
-    'booking.epk.desc': 'Biographie, Referenzen &amp; Links',
-    'booking.rider.title': 'TECHNICAL RIDER (PDF)',
-    'booking.rider.desc': 'Input-Liste, Stageplot &amp; IEM-Setup',
-    'booking.press.title': 'PRESSEFOTOS &amp; LOGO (ZIP)',
-    'booking.press.desc': 'High-Res Bandfotos &amp; PNG-Logo',
+    'booking.epk.title': 'EPK DOWNLOAD (ZIP)',
+    'booking.epk.desc': 'Bandinfo-PDF, Pressefotos &amp; Logos',
     'booking.ready': 'BEREIT FÜR DIE BÜHNE',
     'booking.copy': 'Ihr sucht modernen, druckvollen Metalcore aus dem Raum Stuttgart, der das Publikum von der ersten Sekunde an mitreißt? Schickt uns eure Anfrage für Club-Shows, Festivals oder Support-Slots.',
     'booking.location': 'Stuttgart / Baden-Württemberg, Deutschland',
@@ -213,7 +205,7 @@ TTU.translations = {
     'privacy.h1': '1. Datenschutz auf einen Blick',
     'privacy.p1': 'Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie diese Website besuchen. Personenbezogene Daten sind alle Daten, mit denen Sie persönlich identifiziert werden können.',
     'privacy.h2': '2. Verantwortliche Stelle',
-    'privacy.p2': 'Through The Unknown<br />[Name, Anschrift, E-Mail: booking@throughtheunknown.de eintragen]',
+    'privacy.p2': 'Through The Unknown<br />[Name, Anschrift, E-Mail: throughtheunknownband@gmail.com eintragen]',
     'privacy.h3': '3. Einbindung von Drittanbietern (Spotify &amp; YouTube)',
     'privacy.p3': 'Auf unserer Website sind Player von Spotify (Spotify AB, Stockholm) und YouTube (Google Ireland Limited, Dublin) eingebunden. Beim Laden dieser Inhalte werden Daten (wie Ihre IP-Adresse) an die jeweiligen Anbieter übertragen.'
   }

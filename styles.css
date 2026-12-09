@@ -197,26 +197,16 @@ h1, h2, h3, h4, .font-display {
 .brand-logo {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--text-primary);
+  flex-shrink: 0;
+  max-width: min(240px, 42vw);
 }
 
-.brand-logo-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  background: var(--accent-red);
-  color: #fff;
-  font-weight: 700;
-  font-size: 0.95rem;
-  border-radius: var(--radius-sm);
-  letter-spacing: 0.02em;
+.brand-logo-img {
+  width: 100%;
+  height: auto;
+  max-height: 42px;
+  object-fit: contain;
+  display: block;
 }
 
 .nav-links {
@@ -396,18 +386,34 @@ h1, h2, h3, h4, .font-display {
   box-shadow: 0 0 10px var(--accent-red);
 }
 
-.hero-title {
-  font-size: clamp(2.9rem, 8vw, 5.6rem);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  line-height: 1.02;
-  color: #ffffff;
-  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
-  margin-bottom: 20px;
+.hero-logo {
+  margin: 0 auto 28px;
+  max-width: min(720px, 92vw);
+  animation: heroLogoIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.hero-title span {
-  color: var(--accent-red);
+.hero-logo img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.55));
+}
+
+@keyframes heroLogoIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-logo {
+    animation: none;
+  }
 }
 
 .hero-tagline {

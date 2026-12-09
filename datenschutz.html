@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Datenschutzerklärung | Through The Unknown</title>
+  <title data-i18n="privacy.meta.title">Privacy policy | Through The Unknown</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -14,28 +14,36 @@
         <span class="brand-logo-mark">TTU</span>
         <span>THROUGH THE UNKNOWN</span>
       </a>
-      <a href="index.html" class="btn btn-outline btn-sm">&larr; ZURÜCK ZUR STARTSEITE</a>
+      <div class="nav-actions">
+        <label class="lang-switch">
+          <span class="visually-hidden" data-i18n="lang.label">Language</span>
+          <select id="langSelect" data-i18n-aria="lang.label" aria-label="Language">
+            <option value="en">English</option>
+            <option value="de">Deutsch</option>
+          </select>
+        </label>
+        <a href="index.html" class="btn btn-outline btn-sm" data-i18n="legal.back">&larr; BACK TO HOME</a>
+      </div>
     </div>
   </header>
 
   <main class="section" style="padding-top: 130px; min-height: 80vh;">
     <div class="container" style="max-width: 800px;">
-      <h1 class="section-title" style="margin-bottom: 24px;">DATENSCHUTZERKLÄRUNG</h1>
+      <h1 class="section-title" style="margin-bottom: 24px;" data-i18n="privacy.title">PRIVACY POLICY</h1>
       <div class="bio-wrapper" style="margin-bottom: 0;">
-        <h3 style="margin-bottom: 12px; color: #fff;">1. Datenschutz auf einen Blick</h3>
-        <p class="bio-body">
-          Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie diese Website besuchen. Personenbezogene Daten sind alle Daten, mit denen Sie persönlich identifiziert werden können.
+        <h3 style="margin-bottom: 12px; color: #fff;" data-i18n="privacy.h1">1. Privacy at a glance</h3>
+        <p class="bio-body" data-i18n="privacy.p1">
+          The following notes give a simple overview of what happens to your personal data when you visit this website. Personal data is any data that can be used to identify you personally.
         </p>
 
-        <h3 style="margin-bottom: 12px; color: #fff;">2. Verantwortliche Stelle</h3>
-        <p class="bio-body">
-          Through The Unknown<br />
-          [Name, Anschrift, E-Mail: booking@thrutheunknown.de eintragen]
+        <h3 style="margin-bottom: 12px; color: #fff;" data-i18n="privacy.h2">2. Controller</h3>
+        <p class="bio-body" data-i18n-html="privacy.p2">
+          Through The Unknown<br />[Enter name, address, email: booking@throughtheunknown.de]
         </p>
 
-        <h3 style="margin-bottom: 12px; color: #fff;">3. Einbindung von Drittanbietern (Spotify &amp; YouTube)</h3>
-        <p class="bio-body" style="margin-bottom: 0;">
-          Auf unserer Website sind Player von Spotify (Spotify AB, Stockholm) und YouTube (Google Ireland Limited, Dublin) eingebunden. Beim Laden dieser Inhalte werden Daten (wie Ihre IP-Adresse) an die jeweiligen Anbieter übertragen. Für den Produktivbetrieb in WordPress empfehlen wir den Einsatz eines DSGVO-Cookie-Banners (z.B. Complianz).
+        <h3 style="margin-bottom: 12px; color: #fff;" data-i18n-html="privacy.h3">3. Third-party embeds (Spotify &amp; YouTube)</h3>
+        <p class="bio-body" style="margin-bottom: 0;" data-i18n="privacy.p3">
+          This website embeds players from Spotify (Spotify AB, Stockholm) and YouTube (Google Ireland Limited, Dublin). When these contents load, data such as your IP address is transferred to the respective providers.
         </p>
       </div>
     </div>
@@ -45,10 +53,13 @@
     <div class="container">
       <div class="footer-legal">
         <span>&copy; 2026 Through The Unknown</span>
-        <a href="index.html">Startseite</a>
-        <a href="impressum.html">Impressum</a>
+        <a href="index.html" data-i18n="footer.home">Home</a>
+        <a href="impressum.html" data-i18n="footer.impressum">Legal notice</a>
       </div>
     </div>
   </footer>
+
+  <script src="i18n.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

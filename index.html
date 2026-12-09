@@ -14,7 +14,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="has-atmosphere-bg">
+
+  <div class="page-bg" aria-hidden="true">
+    <video autoplay muted loop playsinline poster="assets/bg-atmosphere-poster.jpg">
+      <source src="assets/bg-atmosphere.webm" type="video/webm" />
+      <source src="assets/bg-atmosphere.mp4" type="video/mp4" />
+    </video>
+  </div>
 
   <header class="site-header" id="siteHeader">
     <div class="container nav-inner">

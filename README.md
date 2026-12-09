@@ -11,17 +11,18 @@ Los archivos de la página están en la raíz del repo:
 - `script.js` — menú, merch y formulario (abre el cliente de correo)
 - `impressum.html` y `datenschutz.html` — páginas legales, todavía con huecos `[...]`
 
-## Publicar en OpenShift
+## Despliegue actual
 
-Hace falta una sesión activa (`oc whoami`). En un proyecto vacío:
+- Proyecto OpenShift: `ttu`
+- URL: https://ttu.apps.ocp4.shebi.eu
+- TLS: certificado wildcard Let’s Encrypt del router (`*.apps.ocp4.shebi.eu`)
+- Imagen: build Docker desde este repo (`ubi9/httpd-24`)
+
+`ttu.shebi.eu` queda fuera del wildcard. Para usarlo hace falta un certificado Let’s Encrypt propio de ese hostname (DNS challenge en Hetzner) y engancharlo a la Route.
+
+## Volver a publicar
 
 ```bash
-oc new-project through-the-unknown
-oc new-app https://github.com/shebistar/through-the-unknown.git --name through-the-unknown
-oc expose svc/through-the-unknown
-oc get route through-the-unknown
+git push
+oc start-build through-the-unknown -n ttu --follow
 ```
-
-`oc new-app` construye la imagen con el `Dockerfile` y crea el despliegue. La ruta impresa por `oc get route` es la URL pública.
-
-Para volver a publicar después de un cambio: push a `main` y `oc start-build through-the-unknown`.

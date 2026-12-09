@@ -23,6 +23,8 @@
   --radius-sm: 4px;
   --radius-md: 8px;
   --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --cursor-band: url('assets/cursor.png') 16 16, auto;
+  --cursor-band-hover: url('assets/cursor-pointer.png') 16 16, pointer;
 }
 
 *, *::before, *::after {
@@ -40,12 +42,31 @@ html {
   font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  cursor: var(--cursor-band);
 }
 
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   overflow-x: hidden;
+  cursor: var(--cursor-band);
+}
+
+a,
+button,
+.btn,
+.download-card,
+.mobile-toggle,
+.lang-switch select,
+summary,
+[role='button'] {
+  cursor: var(--cursor-band-hover);
+}
+
+input[type='text'],
+input[type='email'],
+textarea {
+  cursor: text;
 }
 
 /* Photo carousel background — remove .has-atmosphere-bg on body to disable */
@@ -194,7 +215,7 @@ h1, h2, h3, h4, .font-display {
   text-transform: uppercase;
   border-radius: var(--radius-sm);
   border: 1.5px solid transparent;
-  cursor: pointer;
+  cursor: var(--cursor-band-hover);
   transition: all var(--transition);
 }
 
@@ -370,7 +391,7 @@ h1, h2, h3, h4, .font-display {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  cursor: pointer;
+  cursor: var(--cursor-band-hover);
   transition: border-color var(--transition), background-color var(--transition);
 }
 
@@ -399,7 +420,7 @@ h1, h2, h3, h4, .font-display {
   color: var(--text-primary);
   padding: 8px 10px;
   border-radius: var(--radius-sm);
-  cursor: pointer;
+  cursor: var(--cursor-band-hover);
 }
 
 /* ==========================================================================

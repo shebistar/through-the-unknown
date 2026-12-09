@@ -2,6 +2,9 @@
 # which is what OpenShift expects from Apache.
 FROM registry.access.redhat.com/ubi9/httpd-24:latest
 
-COPY index.html styles.css script.js i18n.js impressum.html datenschutz.html /var/www/html/
+COPY index.html styles.css script.js i18n.js impressum.html datenschutz.html \
+     favicon.ico favicon-16x16.png favicon-32x32.png favicon-48x48.png apple-touch-icon.png \
+     /var/www/html/
+COPY assets/ /var/www/html/assets/
 
 EXPOSE 8080

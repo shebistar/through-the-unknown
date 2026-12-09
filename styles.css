@@ -198,15 +198,19 @@ h1, h2, h3, h4, .font-display {
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  max-width: min(240px, 42vw);
 }
 
-.brand-logo-img {
-  width: 100%;
+.brand-logo-mark {
+  width: 40px;
   height: auto;
-  max-height: 42px;
-  object-fit: contain;
   display: block;
+  filter: brightness(0) invert(1);
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.brand-logo:hover .brand-logo-mark {
+  opacity: 0.85;
+  transform: scale(1.04);
 }
 
 .nav-links {

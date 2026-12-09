@@ -16,6 +16,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const currentLang = () => (langSelect && langSelect.value) || TTU.getStoredLang();
 
+  // Background photo carousel
+  const bgSlides = [...document.querySelectorAll('#pageBgCarousel .page-bg-slide')];
+  if (bgSlides.length > 1) {
+    let bgIndex = bgSlides.findIndex((slide) => slide.classList.contains('is-active'));
+    if (bgIndex < 0) bgIndex = 0;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const intervalMs = reduceMotion ? 12000 : 7000;
+
+    window.setInterval(() => {
+      bgSlides[bgIndex].classList.remove('is-active');
+      bgIndex = (bgIndex + 1) % bgSlides.length;
+      bgSlides[bgIndex].classList.add('is-active');
+      // Warm the next image so transitions stay smooth
+      const next = bgSlides[(bgIndex + 1) % bgSlides.length];
+      if (next && next.loading === 'lazy') next.loading = 'eager';
+    }, intervalMs);
+  }
+
   // Language switcher
   if (langSelect && window.TTU) {
     const initial = TTU.getStoredLang();

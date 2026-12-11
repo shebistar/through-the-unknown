@@ -222,35 +222,16 @@ document.addEventListener('DOMContentLoaded', () => {
     window.history.replaceState({}, '', `${window.location.pathname}#booking`);
   }
 
+  // Native Formspree POST (required when reCAPTCHA is enabled in Formspree settings).
+  // Formspree shows the captcha challenge, then redirects back via `_next`.
   if (contactForm) {
-    contactForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const lang = currentLang();
-
+    contactForm.addEventListener('submit', () => {
       if (formStatus) {
         formStatus.style.display = 'block';
         formStatus.classList.remove('is-error');
-        formStatus.textContent = TTU.t('form.sending', lang);
+        formStatus.textContent = TTU.t('form.sending', currentLang());
       }
       if (formSubmit) formSubmit.disabled = true;
-
-      try {
-        const response = await fetch(TTU.FORMSPREE_ENDPOINT, {
-          method: 'POST',
-          body: new FormData(contactForm),
-          headers: { Accept: 'application/json' }
-        });
-
-        if (!response.ok) throw new Error(`Formspree ${response.status}`);
-
-        contactForm.reset();
-        showFormStatus('form.status');
-      } catch (err) {
-        console.error(err);
-        showFormStatus('form.status.error', true);
-      } finally {
-        if (formSubmit) formSubmit.disabled = false;
-      }
     });
   }
 });

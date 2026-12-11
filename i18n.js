@@ -72,7 +72,7 @@ TTU.translations = {
     'merch.kicker': 'SUPPORT THE SCENE',
     'merch.title': 'Official Merch',
     'merch.photo': 'Product photo coming soon',
-    'merch.shirt.title': 'BAND T-SHIRT',
+    'merch.shirt.title': 'T-Shirt Dark Horizon',
     'merch.shirt.desc': 'High-quality cotton shirt with front print. Available in S, M, L, XL &amp; XXL.',
     'merch.patch.title': 'BAND-PATCH',
     'merch.patch.desc': 'Embroidered patch with the Through The Unknown logo for jackets, vests, or backpacks.',

@@ -33,6 +33,18 @@ El script recrea: proyecto `ttu`, ImageStreams, BuildConfig, Deployment, Service
 
 **Antes:** en Hetzner DNS, los A records de `throughtheunknown.de` y `www` deben apuntar a la IP pública del router de OpenShift.
 
+## SEO
+
+On-page already covered in the site (`title`/`description`, Open Graph, JSON-LD `MusicGroup`, `robots.txt`, `sitemap.xml`, canonical).
+
+After each deploy, do this once (or after a domain change):
+
+1. [Google Search Console](https://search.google.com/search-console) → add property `https://throughtheunknown.de`
+2. Verify ownership (DNS TXT at Hetzner, or HTML file upload)
+3. Submit sitemap: `https://throughtheunknown.de/sitemap.xml`
+4. Optional: same in [Bing Webmaster Tools](https://www.bing.com/webmasters)
+5. Put the website URL in Spotify for Artists, Instagram bio, Linktree, YouTube About, Bandsintown
+
 ## Volver a publicar (cluster ya montado)
 
 ```bash

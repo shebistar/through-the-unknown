@@ -40,7 +40,7 @@ TTU.translations = {
     'nav.booking': 'Booking',
     'nav.menu': 'Open menu',
     'lang.label': 'Language',
-    'hero.tagline': 'MODERN METALCORE FROM STUTTGART. HEAVY, INTENSE, AND HUMAN.',
+    'hero.tagline': 'METALCORE FROM STUTTGART. HEAVY, INTENSE, AND HUMAN.',
     'hero.listen': 'LISTEN NOW',
     'hero.shows': 'LIVE DATES',
     'hero.follow': 'Follow us on:',
@@ -150,7 +150,7 @@ TTU.translations = {
     'nav.booking': 'Booking',
     'nav.menu': 'Menü öffnen',
     'lang.label': 'Sprache',
-    'hero.tagline': 'MODERNER METALCORE AUS STUTTGART. HART, INTENSIV UND MENSCHLICH.',
+    'hero.tagline': 'METALCORE AUS STUTTGART. HART, INTENSIV UND MENSCHLICH.',
     'hero.listen': 'JETZT HÖREN',
     'hero.shows': 'LIVE-TERMINE',
     'hero.follow': 'Folgt uns auf:',
@@ -278,6 +278,7 @@ TTU.applyLanguage = function applyLanguage(lang) {
   document.documentElement.lang = lang;
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
+    if (el.tagName === 'META' || el.tagName === 'TITLE') return;
     const key = el.getAttribute('data-i18n');
     const value = TTU.t(key, lang);
     if (value == null) return;
@@ -320,6 +321,19 @@ TTU.applyLanguage = function applyLanguage(lang) {
   const descEl = document.querySelector('meta[name="description"][data-i18n]');
   if (descEl) {
     descEl.setAttribute('content', TTU.t(descEl.getAttribute('data-i18n'), lang));
+  }
+
+  const titleText = document.title;
+  const descText = descEl ? descEl.getAttribute('content') : '';
+  document.querySelectorAll('meta[property="og:title"][data-i18n], meta[name="twitter:title"][data-i18n]').forEach((el) => {
+    el.setAttribute('content', titleText);
+  });
+  document.querySelectorAll('meta[property="og:description"][data-i18n], meta[name="twitter:description"][data-i18n]').forEach((el) => {
+    if (descText) el.setAttribute('content', descText);
+  });
+  const ogLocale = document.querySelector('meta[property="og:locale"][data-i18n-og-locale]');
+  if (ogLocale) {
+    ogLocale.setAttribute('content', lang === 'de' ? 'de_DE' : 'en_US');
   }
 
   const select = document.getElementById('langSelect');

@@ -678,6 +678,23 @@ body.has-atmosphere-bg .site-footer {
   opacity: 0.92;
 }
 
+a.show-row.is-past-compact {
+  grid-template-columns: 88px minmax(120px, 180px) 1fr;
+  text-decoration: none;
+  color: inherit;
+  gap: 16px;
+}
+
+.show-location {
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+a.show-row.is-past-compact .show-city {
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+
 .show-event span {
   font-size: 0.9rem;
   color: var(--text-secondary);
@@ -1301,7 +1318,8 @@ textarea.form-control {
   .epk-downloads {
     grid-template-columns: 1fr;
   }
-  .show-row {
+  .show-row,
+  a.show-row.is-past-compact {
     grid-template-columns: 1fr;
     gap: 10px;
   }

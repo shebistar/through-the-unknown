@@ -87,9 +87,14 @@ document.addEventListener('DOMContentLoaded', () => {
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
 
-  const formatShowDate = (iso, lang) => {
+  const formatShowDate = (iso, lang, { short = false } = {}) => {
     const date = new Date(iso);
     if (Number.isNaN(date.getTime())) return '';
+    if (short) {
+      const day = String(date.getDate()).padStart(2, '0');
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      return `${day}.${month}.`;
+    }
     return new Intl.DateTimeFormat(lang === 'de' ? 'de-DE' : 'en-GB', {
       day: '2-digit',
       month: '2-digit',
@@ -103,15 +108,34 @@ document.addEventListener('DOMContentLoaded', () => {
     return 'Through The Unknown';
   };
 
-  const showCity = (event) => {
+  const showCity = (event, { uppercase = true } = {}) => {
     const venue = event.venue || {};
-    return (venue.city || venue.location || venue.name || '').toUpperCase();
+    const city = venue.city || venue.location || '';
+    if (!city) return '';
+    return uppercase ? city.toUpperCase() : city;
+  };
+
+  const looksLikeEventName = (name) => {
+    if (!name) return true;
+    return (
+      name.length > 42 ||
+      /\|/.test(name) ||
+      /contest|masters|master|festival|fest\b|night|live stream|support|tour|vol\./i.test(name)
+    );
+  };
+
+  // Prefer a real venue/location; Bandsintown sometimes stores the event title in venue.name
+  const showLocation = (event) => {
+    const venue = event.venue || {};
+    const name = (venue.name || '').trim();
+    if (name && !looksLikeEventName(name)) return name;
+    if (venue.street_address) return venue.street_address;
+    return name;
   };
 
   const showVenueLine = (event) => {
     const venue = event.venue || {};
-    const parts = [venue.name, venue.city, venue.country].filter(Boolean);
-    // Avoid duplicating city if name already contains it
+    const parts = [showLocation(event), venue.city, venue.country].filter(Boolean);
     return [...new Set(parts)].join(' · ');
   };
 
@@ -141,9 +165,24 @@ document.addEventListener('DOMContentLoaded', () => {
     container.innerHTML = events
       .map((event) => {
         const href = ticketUrl(event);
+
+        if (past) {
+          const date = formatShowDate(event.datetime, lang, { short: true });
+          const city = showCity(event, { uppercase: false });
+          const location = showLocation(event);
+          const label = [date, city, location].filter(Boolean).join(' ');
+          return `
+            <a class="show-row is-past is-past-compact" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(label)}">
+              <span class="show-date">${escapeHtml(date)}</span>
+              <span class="show-city">${escapeHtml(city)}</span>
+              <span class="show-location">${escapeHtml(location)}</span>
+            </a>
+          `;
+        }
+
         const ctaKey = Array.isArray(event.offers) && event.offers.length ? 'shows.tickets' : 'shows.more';
         return `
-          <article class="show-row${past ? ' is-past' : ''}">
+          <article class="show-row">
             <div class="show-date">${escapeHtml(formatShowDate(event.datetime, lang))}</div>
             <div class="show-city">${escapeHtml(showCity(event))}</div>
             <div class="show-event">
@@ -151,7 +190,7 @@ document.addEventListener('DOMContentLoaded', () => {
               <span>${escapeHtml(showVenueLine(event))}</span>
             </div>
             <div>
-              <a href="${escapeHtml(href)}" class="btn ${past ? 'btn-outline' : 'btn-primary'} btn-sm" target="_blank" rel="noopener noreferrer">${escapeHtml(TTU.t(ctaKey, lang))}</a>
+              <a href="${escapeHtml(href)}" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">${escapeHtml(TTU.t(ctaKey, lang))}</a>
             </div>
           </article>
         `;

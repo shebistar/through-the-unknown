@@ -108,9 +108,15 @@ document.addEventListener('DOMContentLoaded', () => {
     return 'Through The Unknown';
   };
 
+  const venueOverride = (event) => {
+    const map = (TTU.BANDSINTOWN && TTU.BANDSINTOWN.venueOverrides) || {};
+    return map[String(event.id)] || null;
+  };
+
   const showCity = (event, { uppercase = true } = {}) => {
+    const override = venueOverride(event);
     const venue = event.venue || {};
-    const city = venue.city || venue.location || '';
+    const city = (override && override.city) || venue.city || venue.location || '';
     if (!city) return '';
     return uppercase ? city.toUpperCase() : city;
   };
@@ -120,22 +126,26 @@ document.addEventListener('DOMContentLoaded', () => {
     return (
       name.length > 42 ||
       /\|/.test(name) ||
-      /contest|masters|master|festival|fest\b|night|live stream|support|tour|vol\./i.test(name)
+      /@/.test(name) ||
+      /contest|masters|master|festival|fest\b|night|live stream|support|tour|vol\.|mein schlossplatz/i.test(
+        name
+      )
     );
   };
 
-  // Prefer a real venue/location; Bandsintown sometimes stores the event title in venue.name
+  // Prefer a real venue/site name — never fall back to street addresses.
   const showLocation = (event) => {
+    const override = venueOverride(event);
+    if (override && override.location) return override.location;
+
     const venue = event.venue || {};
     const name = (venue.name || '').trim();
     if (name && !looksLikeEventName(name)) return name;
-    if (venue.street_address) return venue.street_address;
-    return name;
+    return '';
   };
 
   const showVenueLine = (event) => {
-    const venue = event.venue || {};
-    const parts = [showLocation(event), venue.city, venue.country].filter(Boolean);
+    const parts = [showLocation(event), showCity(event, { uppercase: false })].filter(Boolean);
     return [...new Set(parts)].join(' · ');
   };
 

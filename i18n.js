@@ -14,7 +14,17 @@ TTU.STORAGE_KEY = 'ttu-lang';
 TTU.BANDSINTOWN = {
   artistId: '15617103',
   appId: '61546da0abaeb53e4516c22247a477d5',
-  pageUrl: 'https://www.bandsintown.com/a/15617103-through-the-unknown'
+  pageUrl: 'https://www.bandsintown.com/a/15617103-through-the-unknown',
+  // Bandsintown often stores the event title in venue.name — map real venues here.
+  venueOverrides: {
+    '107940664': { city: 'Leinfelden-Echterdingen', location: 'Jugendhaus AREAL' },
+    '108297047': { city: 'Stuttgart', location: 'Schlossplatz' },
+    '108901542': { city: 'Fellbach', location: 'Jugendhaus Fellbach' },
+    '108474830': { city: 'Sulzbach an der Murr', location: 'Belinda Diskothek' },
+    '108679949': { city: 'Ditzingen', location: 'Jugendhaus Ditzingen' },
+    '108474983': { city: 'Stuttgart', location: 'Club Schocken' },
+    '107931903': { city: 'Live Stream', location: 'Stagehouse TV' }
+  }
 };
 
 TTU.translations = {

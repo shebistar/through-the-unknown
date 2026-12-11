@@ -89,13 +89,13 @@ body.has-atmosphere-bg .page-bg-slide.is-active {
 /* Desktop: tighter crop so the band fills the frame instead of empty tunnel/sky */
 @media (min-width: 900px) {
   body.has-atmosphere-bg .page-bg-slide {
-    object-position: center 38%;
-    transform: scale(1.48);
-    transform-origin: center 42%;
+    object-position: center 42%;
+    transform: scale(1.22);
+    transform-origin: center 40%;
   }
 
   body.has-atmosphere-bg .page-bg-slide.is-active {
-    transform: scale(1.36);
+    transform: scale(1.15);
   }
 }
 
@@ -129,7 +129,7 @@ body.has-atmosphere-bg .site-footer {
   @media (min-width: 900px) {
     body.has-atmosphere-bg .page-bg-slide,
     body.has-atmosphere-bg .page-bg-slide.is-active {
-      transform: scale(1.36);
+      transform: scale(1.15);
     }
   }
 }

@@ -23,8 +23,6 @@
   --radius-sm: 4px;
   --radius-md: 8px;
   --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  --cursor-band: url('assets/cursor.png') 16 16, auto;
-  --cursor-band-hover: url('assets/cursor-pointer.png') 16 16, pointer;
 }
 
 *, *::before, *::after {
@@ -42,31 +40,12 @@ html {
   font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  cursor: var(--cursor-band);
 }
 
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   overflow-x: hidden;
-  cursor: var(--cursor-band);
-}
-
-a,
-button,
-.btn,
-.download-card,
-.mobile-toggle,
-.lang-switch select,
-summary,
-[role='button'] {
-  cursor: var(--cursor-band-hover);
-}
-
-input[type='text'],
-input[type='email'],
-textarea {
-  cursor: text;
 }
 
 /* Photo carousel background — remove .has-atmosphere-bg on body to disable */
@@ -215,7 +194,7 @@ h1, h2, h3, h4, .font-display {
   text-transform: uppercase;
   border-radius: var(--radius-sm);
   border: 1.5px solid transparent;
-  cursor: var(--cursor-band-hover);
+  cursor: pointer;
   transition: all var(--transition);
 }
 
@@ -249,6 +228,23 @@ h1, h2, h3, h4, .font-display {
 .btn-sm {
   padding: 10px 20px;
   font-size: 0.9rem;
+}
+
+.btn-muted {
+  background-color: #3f3f46;
+  color: #e4e4e7;
+  border-color: #52525b;
+  box-shadow: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.btn-muted:hover {
+  background-color: #3f3f46;
+  color: #e4e4e7;
+  border-color: #52525b;
+  transform: none;
+  box-shadow: none;
 }
 
 /* ==========================================================================
@@ -391,7 +387,7 @@ h1, h2, h3, h4, .font-display {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  cursor: var(--cursor-band-hover);
+  cursor: pointer;
   transition: border-color var(--transition), background-color var(--transition);
 }
 
@@ -420,7 +416,7 @@ h1, h2, h3, h4, .font-display {
   color: var(--text-primary);
   padding: 8px 10px;
   border-radius: var(--radius-sm);
-  cursor: var(--cursor-band-hover);
+  cursor: pointer;
 }
 
 /* ==========================================================================
@@ -475,31 +471,8 @@ body.has-atmosphere-bg .site-footer {
   z-index: 2;
 }
 
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 16px;
-  border: 1px solid var(--border-accent);
-  background: rgba(220, 38, 38, 0.1);
-  border-radius: 999px;
-  font-family: var(--font-display);
-  font-size: 0.85rem;
-  letter-spacing: 0.16em;
-  color: #fca5a5;
-  margin-bottom: 24px;
-}
-
-.hero-badge .dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent-red);
-  box-shadow: 0 0 10px var(--accent-red);
-}
-
 .hero-logo {
-  margin: 0 auto 28px;
+  margin: 0 auto 24px;
   max-width: min(720px, 92vw);
   animation: heroLogoIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -543,21 +516,53 @@ body.has-atmosphere-bg .site-footer {
   align-items: center;
   justify-content: center;
   gap: 16px;
-  margin-bottom: 48px;
+  margin-bottom: 40px;
 }
 
-.hero-ffo {
-  display: inline-block;
-  padding-top: 24px;
+.hero-follow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 18px;
+  padding-top: 28px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 0.88rem;
-  color: var(--text-muted);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
-.hero-ffo strong {
+.hero-follow-label {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hero-follow-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 16px;
+}
+
+.hero-follow-links a {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: color var(--transition);
+}
+
+.hero-follow-links a:hover {
+  color: #ffffff;
+}
+
+.hero-follow-links svg {
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -622,6 +627,55 @@ body.has-atmosphere-bg .site-footer {
   display: block;
   font-size: 1.05rem;
   color: var(--text-primary);
+}
+
+.shows-block {
+  margin-bottom: 48px;
+}
+
+.shows-block:last-of-type {
+  margin-bottom: 28px;
+}
+
+.shows-subtitle {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin: 0 0 18px;
+}
+
+.shows-empty,
+.shows-error,
+.shows-loading {
+  text-align: center;
+  color: var(--text-secondary);
+  padding: 28px 20px;
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.shows-attribution {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.shows-attribution a {
+  color: var(--text-secondary);
+}
+
+.shows-attribution a:hover {
+  color: #ffffff;
+}
+
+.show-row.is-past {
+  border-left-color: #52525b;
+  opacity: 0.92;
 }
 
 .show-event span {
@@ -904,7 +958,8 @@ body.has-atmosphere-bg .site-footer {
    ========================================================================== */
 .merch-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 360px));
+  justify-content: center;
   gap: 24px;
 }
 
@@ -1099,6 +1154,34 @@ body.has-atmosphere-bg .site-footer {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 18px;
+}
+
+.form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.form-check input {
+  margin-top: 3px;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--accent-red);
+}
+
+.form-check label {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--font-body);
+}
+
+.form-check label a {
+  color: #f4f4f5;
+  text-decoration: underline;
 }
 
 .form-group {

@@ -1,0 +1,30 @@
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: through-the-unknown
+  namespace: ttu
+  labels:
+    app: through-the-unknown
+spec:
+  failedBuildsHistoryLimit: 5
+  successfulBuildsHistoryLimit: 5
+  runPolicy: Serial
+  source:
+    type: Git
+    git:
+      uri: https://github.com/shebistar/through-the-unknown.git
+      ref: main
+  strategy:
+    type: Docker
+    dockerStrategy:
+      from:
+        kind: ImageStreamTag
+        name: httpd-24:latest
+  output:
+    to:
+      kind: ImageStreamTag
+      name: through-the-unknown:latest
+  triggers:
+    # Manual / script-driven builds only (avoids a double build on apply).
+    - type: ImageChange
+      imageChange: {}

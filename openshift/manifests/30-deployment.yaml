@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: through-the-unknown
+  namespace: ttu
+  labels:
+    app: through-the-unknown
+  annotations:
+    image.openshift.io/triggers: >-
+      [{"from":{"kind":"ImageStreamTag","name":"through-the-unknown:latest"},"fieldPath":"spec.template.spec.containers[?(@.name==\"through-the-unknown\")].image"}]
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: through-the-unknown
+      deployment: through-the-unknown
+  template:
+    metadata:
+      labels:
+        app: through-the-unknown
+        deployment: through-the-unknown
+    spec:
+      containers:
+        - name: through-the-unknown
+          image: image-registry.openshift-image-registry.svc:5000/ttu/through-the-unknown:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+              protocol: TCP

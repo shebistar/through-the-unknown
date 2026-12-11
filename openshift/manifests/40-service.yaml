@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: through-the-unknown
+  namespace: ttu
+  labels:
+    app: through-the-unknown
+spec:
+  type: ClusterIP
+  selector:
+    app: through-the-unknown
+    deployment: through-the-unknown
+  ports:
+    - name: 8080-tcp
+      port: 8080
+      protocol: TCP
+      targetPort: 8080

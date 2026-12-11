@@ -1,0 +1,20 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: through-the-unknown
+  namespace: ttu
+  labels:
+    app: through-the-unknown
+spec:
+  # Replaced by deploy.sh with the cluster apps domain, e.g. ttu.apps.ocp4.shebi.eu
+  host: ttu.__APPS_DOMAIN__
+  port:
+    targetPort: 8080-tcp
+  to:
+    kind: Service
+    name: through-the-unknown
+    weight: 100
+  wildcardPolicy: None
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect

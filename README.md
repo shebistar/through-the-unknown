@@ -14,13 +14,26 @@ Los archivos de la página están en la raíz del repo:
 ## Despliegue actual
 
 - Proyecto OpenShift: `ttu`
-- URL: https://ttu.apps.ocp4.shebi.eu
-- TLS: certificado wildcard Let’s Encrypt del router (`*.apps.ocp4.shebi.eu`)
+- Apps URL: https://ttu.apps.ocp4.shebi.eu
+- Custom domain: https://throughtheunknown.de (+ `www`)
+- TLS custom: cert-manager + Let’s Encrypt (`letsencrypt-prod`, secret `throughtheunknown-tls`)
 - Imagen: build Docker desde este repo (`ubi9/httpd-24`)
 
-`ttu.shebi.eu` queda fuera del wildcard. Para usarlo hace falta un certificado Let’s Encrypt propio de ese hostname (DNS challenge en Hetzner) y engancharlo a la Route.
+## Reinstalar tras un cluster nuevo
 
-## Volver a publicar
+Con solo las credenciales de `kubeadmin` (o un usuario cluster-admin):
+
+```bash
+./openshift/deploy.sh \
+  --server https://api.ocp4.shebi.eu:6443 \
+  --username kubeadmin
+```
+
+El script recrea: proyecto `ttu`, ImageStreams, BuildConfig, Deployment, Service, Route apps, cert-manager, ClusterIssuer, Ingress custom + certificado LE, patch DNS interno para `throughtheunknown.de`, build y rollout.
+
+**Antes:** en Hetzner DNS, los A records de `throughtheunknown.de` y `www` deben apuntar a la IP pública del router de OpenShift.
+
+## Volver a publicar (cluster ya montado)
 
 ```bash
 git push

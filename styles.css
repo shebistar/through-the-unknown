@@ -679,7 +679,7 @@ body.has-atmosphere-bg .site-footer {
 }
 
 a.show-row.is-past-compact {
-  grid-template-columns: 88px minmax(120px, 180px) 1fr;
+  grid-template-columns: 118px minmax(120px, 180px) 1fr;
   text-decoration: none;
   color: inherit;
   gap: 16px;

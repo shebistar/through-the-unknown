@@ -177,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const href = ticketUrl(event);
 
         if (past) {
-          const date = formatShowDate(event.datetime, lang, { short: true });
+          const date = formatShowDate(event.datetime, lang);
           const city = showCity(event, { uppercase: false });
           const location = showLocation(event);
           const label = [date, city, location].filter(Boolean).join(' ');

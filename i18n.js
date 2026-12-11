@@ -7,6 +7,7 @@ window.TTU = window.TTU || {};
 
 TTU.SITE_DOMAIN = 'throughtheunknown.de';
 TTU.BOOKING_EMAIL = 'throughtheunknownband@gmail.com';
+TTU.FORMSPREE_ENDPOINT = 'https://formspree.io/f/xyejekoy';
 TTU.DEFAULT_LANG = 'en';
 TTU.STORAGE_KEY = 'ttu-lang';
 
@@ -96,15 +97,9 @@ TTU.translations = {
     'form.message.ph': 'Tell us more about the show…',
     'form.privacy': 'I agree to the processing of my data for handling this booking request. Details in the <a href="datenschutz.html">privacy policy</a>.',
     'form.submit': 'SEND MESSAGE',
-    'form.status': 'Thanks <strong>{name}</strong>! Your email app will open so you can send the request directly to <strong>{email}</strong>.',
-    'form.mailto.name': 'Name',
-    'form.mailto.organizer': 'Organizer / Location / Agency',
-    'form.mailto.email': 'Email',
-    'form.mailto.phone': 'Phone',
-    'form.mailto.eventDate': 'Event date',
-    'form.mailto.venue': 'Venue / City',
-    'form.mailto.eventType': 'Event type',
-    'form.mailto.message': 'Message',
+    'form.status': 'Thanks! Your booking request was sent. We will get back to you soon.',
+    'form.status.error': 'Sorry — the request could not be sent. Please try again or email throughtheunknownband@gmail.com.',
+    'form.sending': 'Sending…',
     'footer.impressum': 'Legal notice',
     'footer.privacy': 'Privacy policy',
     'footer.home': 'Home',
@@ -126,8 +121,8 @@ TTU.translations = {
     'privacy.p1': 'The following notes give a simple overview of what happens to your personal data when you visit this website. Personal data is any data that can be used to identify you personally.',
     'privacy.h2': '2. Controller',
     'privacy.p2': 'Through The Unknown<br />[Enter name, address, email: throughtheunknownband@gmail.com]',
-    'privacy.h3': '3. Third-party services (Spotify, YouTube &amp; Bandsintown)',
-    'privacy.p3': 'This website embeds players from Spotify (Spotify AB, Stockholm) and YouTube (Google Ireland Limited, Dublin), and loads live show data from Bandsintown (Bandsintown Inc.). When these contents load, data such as your IP address may be transferred to the respective providers. Booking requests are sent via your email app to throughtheunknownband@gmail.com.',
+    'privacy.h3': '3. Third-party services (Spotify, YouTube, Bandsintown &amp; Formspree)',
+    'privacy.p3': 'This website embeds players from Spotify (Spotify AB, Stockholm) and YouTube (Google Ireland Limited, Dublin), and loads live show data from Bandsintown (Bandsintown Inc.). Booking requests are processed via Formspree (Formspree, Inc., USA), including spam protection / CAPTCHA. When these services load or a request is submitted, data such as your IP address and the form contents may be transferred to the respective providers and delivered to throughtheunknownband@gmail.com.',
   },
   de: {
     'meta.title': 'Through The Unknown | Moderner Metalcore aus Stuttgart',
@@ -208,15 +203,9 @@ TTU.translations = {
     'form.message.ph': 'Erzähl uns mehr zur Show…',
     'form.privacy': 'Ich willige in die Verarbeitung meiner Daten zur Bearbeitung dieser Booking-Anfrage ein. Details in der <a href="datenschutz.html">Datenschutzerklärung</a>.',
     'form.submit': 'NACHRICHT SENDEN',
-    'form.status': 'Danke <strong>{name}</strong>! Dein E-Mail-Programm wird geöffnet, um deine Anfrage direkt an <strong>{email}</strong> zu senden.',
-    'form.mailto.name': 'Name',
-    'form.mailto.organizer': 'Veranstalter / Location / Agentur',
-    'form.mailto.email': 'E-Mail',
-    'form.mailto.phone': 'Telefon',
-    'form.mailto.eventDate': 'Datum der Veranstaltung',
-    'form.mailto.venue': 'Ort / Venue',
-    'form.mailto.eventType': 'Art der Veranstaltung',
-    'form.mailto.message': 'Nachricht',
+    'form.status': 'Danke! Deine Booking-Anfrage wurde gesendet. Wir melden uns in Kürze.',
+    'form.status.error': 'Sorry — die Anfrage konnte nicht gesendet werden. Bitte erneut versuchen oder throughtheunknownband@gmail.com schreiben.',
+    'form.sending': 'Wird gesendet…',
     'footer.impressum': 'Impressum',
     'footer.privacy': 'Datenschutzerklärung',
     'footer.home': 'Startseite',
@@ -238,8 +227,8 @@ TTU.translations = {
     'privacy.p1': 'Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie diese Website besuchen. Personenbezogene Daten sind alle Daten, mit denen Sie persönlich identifiziert werden können.',
     'privacy.h2': '2. Verantwortliche Stelle',
     'privacy.p2': 'Through The Unknown<br />[Name, Anschrift, E-Mail: throughtheunknownband@gmail.com eintragen]',
-    'privacy.h3': '3. Drittanbieter (Spotify, YouTube &amp; Bandsintown)',
-    'privacy.p3': 'Auf unserer Website sind Player von Spotify (Spotify AB, Stockholm) und YouTube (Google Ireland Limited, Dublin) eingebunden. Außerdem werden Show-Daten von Bandsintown (Bandsintown Inc.) geladen. Beim Laden dieser Inhalte können Daten (wie Ihre IP-Adresse) an die jeweiligen Anbieter übertragen werden. Booking-Anfragen werden über Ihr E-Mail-Programm an throughtheunknownband@gmail.com gesendet.',
+    'privacy.h3': '3. Drittanbieter (Spotify, YouTube, Bandsintown &amp; Formspree)',
+    'privacy.p3': 'Auf unserer Website sind Player von Spotify (Spotify AB, Stockholm) und YouTube (Google Ireland Limited, Dublin) eingebunden. Außerdem werden Show-Daten von Bandsintown (Bandsintown Inc.) geladen. Booking-Anfragen werden über Formspree (Formspree, Inc., USA) verarbeitet, inklusive Spam-Schutz / CAPTCHA. Beim Laden dieser Dienste oder beim Absenden einer Anfrage können Daten (wie IP-Adresse und Formularinhalte) an die jeweiligen Anbieter übertragen und an throughtheunknownband@gmail.com zugestellt werden.',
   }
 };
 

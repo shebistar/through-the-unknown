@@ -9,10 +9,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const navAnchors = document.querySelectorAll('.nav-links a');
   const contactForm = document.getElementById('contactForm');
   const formStatus = document.getElementById('formStatus');
+  const formSubmit = document.getElementById('formSubmit');
+  const formNext = document.getElementById('formNext');
   const langSelect = document.getElementById('langSelect');
-  const messageTextarea = document.getElementById('nachricht');
 
   const currentLang = () => (langSelect && langSelect.value) || TTU.getStoredLang();
+
+  // Keep Formspree return URL in sync with the current origin (local / prod)
+  if (formNext) {
+    formNext.value = `${window.location.origin}${window.location.pathname}?booking=sent#booking`;
+  }
 
   // Background photo carousel
   const bgSlides = [...document.querySelectorAll('#pageBgCarousel .page-bg-slide')];
@@ -201,50 +207,50 @@ document.addEventListener('DOMContentLoaded', () => {
   loadBandsintownShows();
   document.addEventListener('ttu:langchange', paintShows);
 
-  // Contact form → mailto
+  // Contact form → Formspree (spam honeypot + optional CAPTCHA / auto-reply in Formspree settings)
+  const showFormStatus = (key, isError = false) => {
+    if (!formStatus) return;
+    formStatus.style.display = 'block';
+    formStatus.classList.toggle('is-error', isError);
+    formStatus.innerHTML = TTU.t(key, currentLang());
+  };
+
+  if (new URLSearchParams(window.location.search).get('booking') === 'sent') {
+    showFormStatus('form.status');
+    const bookingSection = document.getElementById('booking');
+    if (bookingSection) bookingSection.scrollIntoView({ behavior: 'smooth' });
+    window.history.replaceState({}, '', `${window.location.pathname}#booking`);
+  }
+
   if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const lang = currentLang();
-      const name = document.getElementById('name').value.trim();
-      const organizer = document.getElementById('organizer').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const phone = (document.getElementById('phone')?.value || '').trim();
-      const eventDate = (document.getElementById('eventDate')?.value || '').trim();
-      const venue = document.getElementById('venue').value.trim();
-      const eventTypeSelect = document.getElementById('eventType');
-      const eventType = eventTypeSelect
-        ? eventTypeSelect.options[eventTypeSelect.selectedIndex].textContent.trim()
-        : '';
-      const message = messageTextarea ? messageTextarea.value.trim() : '';
-
-      const lines = [
-        `${TTU.t('form.mailto.name', lang)}: ${name}`,
-        `${TTU.t('form.mailto.organizer', lang)}: ${organizer}`,
-        `${TTU.t('form.mailto.email', lang)}: ${email}`,
-        phone ? `${TTU.t('form.mailto.phone', lang)}: ${phone}` : null,
-        eventDate ? `${TTU.t('form.mailto.eventDate', lang)}: ${eventDate}` : null,
-        `${TTU.t('form.mailto.venue', lang)}: ${venue}`,
-        `${TTU.t('form.mailto.eventType', lang)}: ${eventType}`,
-        '',
-        `${TTU.t('form.mailto.message', lang)}:`,
-        message
-      ].filter((line) => line !== null);
-
-      const mailtoBody = encodeURIComponent(lines.join('\n'));
-      const mailtoSubject = encodeURIComponent(
-        `[${TTU.SITE_DOMAIN}] Booking - ${organizer || name}`
-      );
 
       if (formStatus) {
         formStatus.style.display = 'block';
-        formStatus.innerHTML = TTU.t('form.status', lang)
-          .replace('{name}', name)
-          .replace('{email}', TTU.BOOKING_EMAIL);
+        formStatus.classList.remove('is-error');
+        formStatus.textContent = TTU.t('form.sending', lang);
       }
+      if (formSubmit) formSubmit.disabled = true;
 
-      window.location.href =
-        `mailto:${TTU.BOOKING_EMAIL}?subject=${mailtoSubject}&body=${mailtoBody}`;
+      try {
+        const response = await fetch(TTU.FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          body: new FormData(contactForm),
+          headers: { Accept: 'application/json' }
+        });
+
+        if (!response.ok) throw new Error(`Formspree ${response.status}`);
+
+        contactForm.reset();
+        showFormStatus('form.status');
+      } catch (err) {
+        console.error(err);
+        showFormStatus('form.status.error', true);
+      } finally {
+        if (formSubmit) formSubmit.disabled = false;
+      }
     });
   }
 });

@@ -363,8 +363,14 @@
           </div>
 
           <div class="form-group">
-            <label for="organizer" data-i18n="form.organizer">Organizer / Location / Agency *</label>
-            <input type="text" id="organizer" name="organizer" class="form-control" data-i18n-placeholder="form.organizer.ph" placeholder="Promoter, club, agency…" required />
+            <label for="role" data-i18n="form.role">Your Role *</label>
+            <select id="role" name="role" class="form-control" required>
+              <option value="" data-i18n="form.role.ph">Please select…</option>
+              <option value="organizer" data-i18n="form.role.organizer">Organizer / Booker</option>
+              <option value="club" data-i18n="form.role.club">Club</option>
+              <option value="agency" data-i18n="form.role.agency">Agency</option>
+              <option value="other" data-i18n="form.role.other">Other</option>
+            </select>
           </div>
 
           <div class="form-row">

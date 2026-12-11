@@ -548,17 +548,26 @@ body.has-atmosphere-bg .site-footer {
 .hero-follow-links a {
   font-family: var(--font-display);
   font-size: 0.9rem;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text-secondary);
+  color: #ffffff;
+  background-color: var(--accent-red);
+  border: 1.5px solid var(--accent-red);
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  transition: color var(--transition);
+  box-shadow: 0 4px 16px var(--accent-glow);
+  transition: all var(--transition);
 }
 
 .hero-follow-links a:hover {
+  background-color: var(--accent-red-hover);
+  border-color: var(--accent-red-hover);
   color: #ffffff;
+  transform: translateY(-2px);
 }
 
 .hero-follow-links svg {

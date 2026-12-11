@@ -1014,6 +1014,12 @@ a.show-row.is-past-compact .show-city {
   transition: transform var(--transition);
 }
 
+.merch-visual img[src*='patch'] {
+  object-fit: contain;
+  padding: 18px;
+  background: #0a0a0c;
+}
+
 .merch-card:hover .merch-visual img {
   transform: scale(1.03);
 }
